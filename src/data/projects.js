@@ -1,0 +1,161 @@
+// Categorized engineering projects and separated open source contributions
+export const featuredProjects = [
+  {
+    id: 'croppulse-ai',
+    title: 'CropPulse — AI-Powered Agricultural Platform',
+    category: 'Full-Stack · AI',
+    type: 'production',
+    impact: 'Integrating AI with web technologies to automate agricultural intelligence at scale.',
+    description: 'A production-grade full-stack web platform combining AI with modern web technologies to automate farming analysis, crop disease diagnosis, and intelligent recommendations. Designed with a decoupled architecture separating frontend presentation, REST APIs, and ML inference pipelines.',
+    tags: ['Python', 'AI / ML', 'Full-Stack', 'REST API', 'Vercel', 'Agricultural Tech'],
+    github: 'https://github.com/nittasamith1/CropPulse-Agriculture-AI',
+    live: 'https://crop-pulse-agriculture-ai.vercel.app',
+    featured: true,
+  },
+  {
+    id: 'educore-fastapi',
+    title: 'EduCore — Scalable FastAPI Backend',
+    category: 'Backend · Systems',
+    type: 'production',
+    impact: 'High-throughput asynchronous educational microservices with secure auth and layered architecture.',
+    description: 'Modern asynchronous REST API backend developed with Python and FastAPI. Implements robust JWT authentication, role-based access control (RBAC), Pydantic schema validation, and modular service-repository architecture designed for enterprise-scale education systems.',
+    tags: ['Python', 'FastAPI', 'JWT Auth', 'Pydantic', 'AsyncIO', 'RESTful API'],
+    github: 'https://github.com/nittasamith1/educore-fastapi-backend',
+    featured: true,
+  },
+  {
+    id: 'credit-card-fraud',
+    title: 'Intelligent Credit Card Fraud Detection',
+    category: 'Machine Learning · FinTech',
+    type: 'production',
+    impact: 'Detecting financial fraud on highly imbalanced datasets using ML classification pipelines.',
+    description: 'End-to-end ML classification system built to detect fraudulent credit card transactions on real-world datasets with extreme class imbalance. Utilizes advanced resampling (SMOTE), precision-recall optimization, and feature engineering to maximize recall without sacrificing precision.',
+    tags: ['Python', 'Scikit-learn', 'Imbalanced-Learn', 'Pandas', 'Classification', 'Data Mining'],
+    github: 'https://github.com/nittasamith1/intelligent-credit-card-fraud-detection',
+    featured: true,
+  },
+  {
+    id: 'revenue-intelligence',
+    title: 'Revenue Intelligence Platform',
+    category: 'Data Science · Forecasting',
+    type: 'production',
+    impact: 'Modular business analytics engine with ARIMA forecasting and RFM customer segmentation.',
+    description: 'Modular enterprise Python platform that processes historical transactional streams, executes RFM (Recency, Frequency, Monetary) segmentation to isolate high-value customer cohorts, and accurately forecasts revenue using ARIMA time-series models with clean pipeline components.',
+    tags: ['Python', 'Pandas', 'ARIMA', 'Time Series', 'RFM Analysis', 'Business Intelligence'],
+    github: 'https://github.com/nittasamith1/revenue-intelligence-platform',
+    featured: true,
+  },
+  {
+    id: 'smart-task-scheduler',
+    title: 'Smart Task Scheduler — Java Concurrency Engine',
+    category: 'Backend · Systems',
+    type: 'production',
+    impact: 'Priority-based concurrent task scheduling with file persistence and clean layered architecture.',
+    description: 'Production-quality scheduling engine built in Core Java using custom Comparators for priority ordering, Java multithreading and thread pools for concurrent task execution, and durable file-based persistence across restarts with strict separation of domain and infrastructure layers.',
+    tags: ['Java', 'Multithreading', 'Custom Comparator', 'OOP', 'File I/O', 'Layered Architecture'],
+    github: 'https://github.com/nittasamith1/smart-task-scheduler-java',
+    featured: true,
+  },
+  {
+    id: 'geomind-ai',
+    title: 'GeoMind AI — Geospatial Intelligence System',
+    category: 'AI · Deep Learning',
+    type: 'production',
+    impact: 'AI-driven spatial data analysis, terrain intelligence, and predictive geographical modeling.',
+    description: 'Advanced geospatial intelligence and predictive modeling platform utilizing deep learning and spatial data processing. Features automated feature extraction from raster and vector geographical datasets for environmental and urban simulations.',
+    tags: ['Python', 'Jupyter', 'Deep Learning', 'Computer Vision', 'GeoPandas'],
+    github: 'https://github.com/nittasamith1/geomind-ai',
+    featured: false,
+  }
+];
+
+export const openSourceContributions = [
+  {
+    id: 'codemonk-os',
+    title: 'CodeMonk — Open-Source AI Codebase Intelligence',
+    role: 'Open Source Contributor / Core Developer',
+    category: 'Open Source · RAG & Knowledge Graphs',
+    impact: 'AI-powered code intelligence platform helping developers explore and navigate complex codebases.',
+    description: 'An open-source developer tool utilizing modern Spring Boot, Spring AI, Retrieval-Augmented Generation (RAG), knowledge graphs, and AST code analysis to provide contextual natural language search and semantic code reasoning.',
+    tags: ['Open Source', 'Spring AI', 'RAG', 'Knowledge Graph', 'Java', 'Semantic Search'],
+    github: 'https://github.com/nittasamith1/CodeMonk',
+    isContribution: true,
+  },
+  {
+    id: 'task-tracker-os',
+    title: 'Task Tracker CLI — Open-Source Developer Utility',
+    role: 'Open Source Contributor',
+    category: 'Open Source · CLI & Developer Tools',
+    impact: 'Lightweight command-line interface application for developer workflow and task management.',
+    description: 'Contributed to an open-source command-line interface tool with persistent JSON storage, state transitions (todo, in-progress, completed), and structured logging to enhance developer daily productivity without bloat.',
+    tags: ['Open Source', 'CLI Tool', 'JSON Persistence', 'Developer Tools'],
+    github: 'https://github.com/nittasamith1/Task-Tracker',
+    isContribution: true,
+  },
+  {
+    id: 'data-toolkit-os',
+    title: 'Data Analysis & ML Toolkit — Educational Open Source',
+    role: 'Creator & Maintainer',
+    category: 'Open Source · Educational ML',
+    impact: 'Open collection of linear algebra utilities, matrix manipulations, and regression models from scratch.',
+    description: 'Created an open-source reference toolkit implementing matrix operations, data cleaning pipelines, and linear regression from first mathematical principles in pure NumPy to help students master core machine learning theory without black boxes.',
+    tags: ['Open Source', 'Python', 'NumPy', 'First Principles', 'Education'],
+    github: 'https://github.com/nittasamith1/data-analysis-ml-toolkit',
+    isContribution: true,
+  }
+];
+
+export const mlResearchProjects = [
+  {
+    id: 'logistic-regression-scratch',
+    title: 'Logistic Regression From Scratch',
+    category: 'ML Fundamentals',
+    impact: 'Implementing gradient descent and sigmoid optimization in pure NumPy — zero black boxes.',
+    description: 'Complete binary logistic regression classifier built from first mathematical principles using purely NumPy. Implemented the sigmoid activation function, gradient descent optimization, binary cross-entropy loss, and evaluated against Scikit-learn benchmarks.',
+    tags: ['Python', 'NumPy', 'Gradient Descent', 'Binary Cross-Entropy', 'Scikit-learn'],
+    github: 'https://github.com/nittasamith1/Logistic-Regression-From-Scratch',
+  },
+  {
+    id: 'breast-cancer-svm',
+    title: 'Breast Cancer Detection with SVM',
+    category: 'Machine Learning',
+    impact: 'High-accuracy medical diagnostic classifier using Support Vector Machines and feature scaling.',
+    description: 'Predictive diagnostic classifier distinguishing benign and malignant tumors with Support Vector Machines. Includes exploratory data analysis, standard scaling, hyperparameter tuning via grid search, and comprehensive confusion matrix evaluation.',
+    tags: ['Python', 'Scikit-learn', 'SVM', 'Healthcare AI', 'Classification', 'Pandas'],
+    github: 'https://github.com/nittasamith1/Breast-Cancer-Prediction-using-Support-Vector-Machine-SVM-',
+  },
+  {
+    id: 'heart-disease-tree',
+    title: 'Heart Disease Prediction (Decision Tree)',
+    category: 'Machine Learning',
+    impact: 'Interpretable cardiovascular risk stratification using tuned Decision Trees and Seaborn EDA.',
+    description: 'Clinical machine learning model predicting patient cardiovascular disease risks. Features statistical data preprocessing, correlation heatmaps, feature importance ranking, and tree pruning to prevent overfitting.',
+    tags: ['Python', 'Decision Trees', 'EDA', 'Seaborn', 'Scikit-learn', 'Model Evaluation'],
+    github: 'https://github.com/nittasamith1/heart-disease-prediction-decision-tree',
+  },
+  {
+    id: 'deep-learning-projects',
+    title: 'Deep Learning Mini Projects',
+    category: 'Deep Learning',
+    impact: 'Comprehensive suite of neural network implementations, backpropagation, and CNN experiments.',
+    description: 'A curated collection of deep learning architectures covering feedforward artificial neural networks, activation function comparisons, convolutional neural networks for vision tasks, and loss convergence analysis.',
+    tags: ['Python', 'Deep Learning', 'Neural Networks', 'Jupyter', 'TensorFlow'],
+    github: 'https://github.com/nittasamith1/Deep_Learning_Mini_Projects',
+  },
+  {
+    id: 'expenses-tracker-pro',
+    title: 'Expenses Tracker Pro — Enterprise Architecture',
+    category: 'Software Engineering',
+    impact: 'Enterprise-grade Python system engineered with SOLID principles and Gang-of-Four design patterns.',
+    description: 'Demonstration of enterprise software craftsmanship in Python. Incorporates Singleton, Repository, and Strategy design patterns, strict type annotations, custom exception hierarchies, structured logging, and transactional JSON persistence.',
+    tags: ['Python', 'SOLID Principles', 'Design Patterns', 'Clean Architecture', 'Type Hints'],
+    github: 'https://github.com/nittasamith1/Expenses-Tracker-Pro',
+  }
+];
+
+// Unified list for backward-compatibility and global search/filter
+export const allProjects = [
+  ...featuredProjects,
+  ...openSourceContributions,
+  ...mlResearchProjects
+];

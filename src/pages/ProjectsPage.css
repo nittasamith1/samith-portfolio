@@ -1,0 +1,85 @@
+.projects-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-12);
+}
+
+.filter-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--clr-text-dim);
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-full);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.filter-tab-btn:hover {
+  color: var(--clr-text);
+  border-color: var(--clr-border-accent);
+}
+
+.filter-tab-btn.active {
+  color: #070B13;
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
+  border-color: transparent;
+  box-shadow: 0 2px 12px var(--clr-primary-glow);
+}
+
+.filter-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: var(--r-full);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+}
+
+.filter-tab-btn.active .filter-tab-count {
+  background: rgba(0, 0, 0, 0.20);
+  color: #070B13;
+}
+
+.projects-grid {
+  margin-bottom: var(--sp-16);
+}
+
+.github-cta-banner {
+  text-align: center;
+  padding: var(--sp-12) var(--sp-8);
+  border-color: var(--clr-border-accent);
+  background: rgba(56, 189, 248, 0.04);
+}
+
+.github-cta-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: var(--sp-3);
+  color: var(--clr-text);
+}
+
+.github-cta-desc {
+  max-width: 520px;
+  margin: 0 auto var(--sp-6);
+  font-size: 15px;
+  color: var(--clr-text-muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .projects-filter-bar {
+    justify-content: flex-start;
+  }
+}

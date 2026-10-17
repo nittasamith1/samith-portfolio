@@ -1,0 +1,261 @@
+/* ============================================================
+   GLOBAL PRELOADER STYLES
+   Branded full-viewport loader matching Samith Nitta's Portfolio
+   Glassmorphism, restrained neon glow, fluid animations
+   ============================================================ */
+
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--clr-bg);
+  background-image: radial-gradient(
+    circle at center,
+    var(--clr-primary-glow) 0%,
+    transparent 65%
+  );
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1);
+  user-select: none;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* Light Theme Overrides */
+html.light-theme .preloader-overlay {
+  background-color: #CDE3F7;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(205, 227, 247, 0.9) 70%
+  );
+}
+
+/* Exit Animation */
+.preloader-overlay.preloader-exiting {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Center Content Container */
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+}
+
+/* Emblem Container with Subtle Rotating Ring */
+.preloader-emblem-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer Ambient Glow */
+.preloader-ambient-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--clr-primary-glow) 20%,
+    var(--clr-secondary-glow) 60%,
+    transparent 70%
+  );
+  filter: blur(14px);
+  opacity: 0.85;
+  animation: preloaderPulse 3s ease-in-out infinite;
+}
+
+/* Rotating Gradient Ring */
+.preloader-spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    var(--clr-secondary) 30%,
+    var(--clr-primary) 70%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: preloaderSpin 1.8s linear infinite;
+}
+
+/* Inner Brand Badge */
+.preloader-badge {
+  position: relative;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--clr-surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--clr-border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.12);
+}
+
+html.light-theme .preloader-badge {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), inset 0 0 12px rgba(2, 132, 199, 0.08);
+}
+
+.preloader-initials {
+  font-family: var(--font-base);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Brand Name / Title */
+.preloader-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--clr-text);
+  margin-bottom: 6px;
+}
+
+.preloader-subtitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--clr-text-dim);
+  margin-bottom: 24px;
+  min-height: 20px;
+  letter-spacing: 0.01em;
+}
+
+/* Progress Track and Bar */
+.preloader-progress-track {
+  width: 100%;
+  max-width: 260px;
+  height: 5px;
+  background: var(--clr-surface-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-full);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 14px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.light-theme .preloader-progress-track {
+  background: rgba(210, 226, 242, 0.8);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.preloader-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
+  border-radius: var(--r-full);
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 0 10px var(--clr-primary-glow);
+}
+
+/* Shimmer on progress bar */
+.preloader-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: preloaderShimmer 1.5s infinite;
+}
+
+/* Percentage & Status Tag */
+.preloader-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 260px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.preloader-percent {
+  color: var(--clr-primary);
+}
+
+.preloader-status-tag {
+  color: var(--clr-text-dim);
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes preloaderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes preloaderPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes preloaderShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .preloader-overlay {
+    transition: opacity 0.2s ease;
+    transform: none !important;
+  }
+  .preloader-spinner-ring,
+  .preloader-ambient-glow,
+  .preloader-progress-fill::after {
+    animation: none !important;
+  }
+  .preloader-progress-fill {
+    transition: none !important;
+  }
+}
