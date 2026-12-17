@@ -1,157 +1,149 @@
-import { useState, useEffect } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../common/Icons';
+import { useState } from 'react';
+import { NavLink, Link } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 import { useTheme } from '../../context/useTheme';
 import { profile } from '../../data/profile';
 import './Navbar.css';
 
-export default function Navbar() {
+export default function Navbar({ onOpenResume }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const [prevPath, setPrevPath] = useState(location.pathname);
-  if (prevPath !== location.pathname) {
-    setPrevPath(location.pathname);
-    setIsOpen(false);
-  }
 
   const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/projects', label: 'Projects' },
-    { to: '/skills', label: 'Skills' },
-    { to: '/about', label: 'About' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/', label: 'HOME' },
+    { to: '/projects', label: 'WORK' },
+    { to: '/skills', label: 'STACK' },
+    { to: '/about', label: 'ABOUT' },
+    { to: '/contact', label: 'CONTACT' },
   ];
 
   return (
-    <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-container">
-        {/* Brand Logo */}
-        <Link to="/" className="navbar-brand" aria-label="Samith Nitta Portfolio Home">
-          <span className="brand-badge">{profile.initials}</span>
-          <span className="brand-name">
-            Samith <span className="gradient-text">Nitta</span>
-          </span>
-        </Link>
-
-        {/* Desktop Nav Links */}
-        <nav className="desktop-nav" aria-label="Main Navigation">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+    <header className="swiss-navbar">
+      <div className="swiss-container">
+        <div className="swiss-navbar-bar">
+          {/* Left: Brand + Status */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5 min-w-0">
+            <Link
+              to="/"
+              className="swiss-brand-link"
+              aria-label="Samith Nitta Portfolio Home"
+              onClick={() => setIsOpen(false)}
             >
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+              <span>SAMITH NITTA</span>
+              <span className="text-[var(--swiss-red)]">&#8599;</span>
+            </Link>
 
-        {/* Action Controls: Theme + Socials + CTA */}
-        <div className="navbar-actions">
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Toggle ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+            <span className="hidden lg:inline-flex items-center gap-2 swiss-nav-status">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--swiss-red)] vermilion-pulse" />
+              <span>{profile.navStatus.toUpperCase()}</span>
+            </span>
+          </div>
 
-          <a
-            href={profile.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-nav-link"
-            aria-label="GitHub Profile"
-            title="GitHub Profile"
-          >
-            <GithubIcon size={18} />
-          </a>
+          {/* Right: Nav Links + Resume + Theme */}
+          <div className="flex items-center gap-3 md:gap-4 lg:gap-6 shrink-0">
+            <nav className="hidden md:flex items-center gap-3.5 lg:gap-6" aria-label="Primary Navigation">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) => `swiss-nav-item ${isActive ? 'is-active' : ''}`}
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
 
-          <a
-            href={profile.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-nav-link"
-            aria-label="LinkedIn Profile"
-            title="LinkedIn Profile"
-          >
-            <LinkedinIcon size={18} />
-          </a>
-
-          <Link to="/contact" className="nav-cta-btn">
-            Connect
-          </Link>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            className="mobile-hamburger"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle mobile menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      <div className={`mobile-menu-drawer ${isOpen ? 'open' : ''}`}>
-        <div className="mobile-menu-content">
-          <nav className="mobile-nav-links">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) => `mobile-nav-item ${isActive ? 'active' : ''}`}
+            <div className="hidden sm:flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="swiss-util-btn is-solid"
               >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
+                RESUME
+              </button>
 
-          <div className="mobile-menu-footer">
-            <div className="mobile-socials">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                title={`Switch to ${theme === 'light' ? 'Ink (Dark)' : 'Paper (Light)'} mode`}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                className="swiss-util-btn"
+              >
+                {theme === 'light' ? 'INK' : 'PAPER'}
+              </button>
+            </div>
+
+            {/* Mobile Controls */}
+            <div className="flex md:hidden items-center gap-2">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="sm:hidden swiss-util-btn is-solid"
+              >
+                RESUME
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                className="swiss-mobile-toggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded={isOpen}
+              >
+                {isOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        <div className={`swiss-mobile-drawer ${isOpen ? 'is-open' : ''}`}>
+          <div className="swiss-mobile-drawer-inner">
+            <nav className="flex flex-col py-3" aria-label="Mobile Navigation">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) => `swiss-mobile-link ${isActive ? 'is-active' : ''}`}
+                >
+                  <span>{link.label}</span>
+                  <span>&rarr;</span>
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 pb-4 border-t border-[var(--swiss-rule)]">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    onOpenResume();
+                  }}
+                  className="swiss-util-btn is-solid"
+                >
+                  RESUME
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="swiss-util-btn"
+                >
+                  {theme === 'light' ? 'INK' : 'PAPER'}
+                </button>
+              </div>
               <a
                 href={profile.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mobile-social-btn"
-                aria-label="GitHub Profile"
+                className="text-[11px] font-bold uppercase tracking-[0.06em] underline underline-offset-4"
+                style={{ fontFamily: 'var(--font-mono)' }}
               >
-                <GithubIcon size={18} />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={profile.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mobile-social-btn"
-                aria-label="LinkedIn Profile"
-              >
-                <LinkedinIcon size={18} />
-                <span>LinkedIn</span>
+                GITHUB &#8599;
               </a>
             </div>
-            <Link to="/contact" className="btn-primary mobile-cta">
-              Get in Touch
-            </Link>
           </div>
         </div>
       </div>

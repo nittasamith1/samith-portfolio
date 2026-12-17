@@ -3,21 +3,29 @@ import { ThemeContext } from './theme-context-def';
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (saved) return saved;
-    return 'dark';
+    try {
+      const saved = localStorage.getItem('portfolio-theme-v3');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+      // Ignore storage errors
+    }
+    return 'light';
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light-theme');
-      root.classList.remove('dark-theme');
-    } else {
+    if (theme === 'dark') {
       root.classList.add('dark-theme');
       root.classList.remove('light-theme');
+    } else {
+      root.classList.add('light-theme');
+      root.classList.remove('dark-theme');
     }
-    localStorage.setItem('portfolio-theme', theme);
+    try {
+      localStorage.setItem('portfolio-theme-v3', theme);
+    } catch {
+      // Ignore storage errors
+    }
   }, [theme]);
 
   const toggleTheme = () => {

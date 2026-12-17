@@ -1,45 +1,35 @@
-.toast-container {
+.swiss-toast {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
-  display: flex;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 60;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid var(--clr-border-accent);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--shadow-glow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 12px 20px;
-  border-radius: var(--r-md);
-  color: var(--clr-text);
-  font-size: 14px;
-  font-weight: 500;
-  z-index: 9999;
-  animation: slideUpToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  gap: 0.65rem;
+  background-color: var(--swiss-ink);
+  color: var(--swiss-paper);
+  border-left: 4px solid var(--swiss-red);
+  padding: 0.875rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: translateY(6rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-html.light-theme .toast-container {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15), var(--shadow-glow);
+.swiss-toast.is-visible {
+  transform: translateY(0);
+  opacity: 1;
 }
 
-.toast-icon {
-  color: var(--clr-secondary);
-  flex-shrink: 0;
-}
-
-.toast-message {
-  line-height: 1.4;
-}
-
-@keyframes slideUpToast {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.swiss-toast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--swiss-red);
 }

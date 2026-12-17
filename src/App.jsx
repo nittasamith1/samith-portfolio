@@ -21,48 +21,35 @@ function PortfolioApp() {
   const { theme } = useTheme();
   const [isInitialLoading, setIsInitialLoading] = useState(true);
   const [preloaderActive, setPreloaderActive] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [statusMessage, setStatusMessage] = useState('Preparing your experience...');
+  const [progress, setProgress] = useState(25);
   const initialLoadDoneRef = useRef(false);
 
   useEffect(() => {
     if (initialLoadDoneRef.current) return;
     initialLoadDoneRef.current = true;
 
-    // Identify essential assets for the initial route & theme
     const initialPath = window.location.pathname;
     const essentialAssets = getEssentialAssetsForRoute(initialPath, theme);
 
-    // Initial progress state
-    setProgress(15);
-    setStatusMessage('Loading core assets...');
-
-    // Preload & decode essential assets
     const preloadPromise = preloadImages(
       essentialAssets,
       ({ percent }) => {
-        // Map actual asset progress from 25% to 95%
         const mapped = Math.min(95, Math.max(25, Math.round(20 + percent * 0.75)));
         setProgress(mapped);
       },
-      4500
+      1500
     );
 
-    // Safety timeout: guaranteed fallback so user is never blocked
     const safetyTimeout = setTimeout(() => {
       setProgress(100);
-      setStatusMessage('Welcome');
       setIsInitialLoading(false);
-    }, 4500);
+    }, 1500);
 
     preloadPromise
       .then(() => {
         clearTimeout(safetyTimeout);
         setProgress(100);
-        setStatusMessage('Welcome');
         setIsInitialLoading(false);
-
-        // Preload secondary assets (opposite theme, avatar) quietly in idle time
         preloadSecondaryAssets(theme);
       })
       .catch(() => {
@@ -82,7 +69,6 @@ function PortfolioApp() {
         <GlobalPreloader
           isLoading={isInitialLoading}
           progress={progress}
-          statusMessage={statusMessage}
           onFinish={() => setPreloaderActive(false)}
         />
       )}

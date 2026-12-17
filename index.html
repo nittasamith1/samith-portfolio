@@ -1,86 +1,78 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta Tags -->
-    <title>Samith Nitta | AI & Software Engineer</title>
+    <title>SAMITH NITTA — AI &amp; Software Engineer</title>
     <meta name="title" content="Samith Nitta | AI & Software Engineer" />
     <meta
       name="description"
-      content="Portfolio of Samith Nitta — AI & Software Engineer specializing in Machine Learning, Backend Systems, and Full-Stack Development. B.Tech AIML @ Aditya University."
+      content="Portfolio of Nitta Samith — AI & Backend Software Engineer specializing in Machine Learning, Distributed Backends, and Python APIs. B.Tech CSE (AIML) @ Aditya University."
     />
     <meta
       name="keywords"
-      content="Samith Nitta, AI Engineer, Machine Learning Engineer, Software Engineer, Backend Developer, Python Developer, FastAPI, Java, React, Aditya University"
+      content="Nitta Samith, Samith Nitta, AI Engineer, Machine Learning Engineer, Backend Engineer, Python, FastAPI, Django REST Framework, PyTorch, XGBoost, LangGraph, PostgreSQL, Aditya University"
     />
-    <meta name="author" content="Samith Nitta" />
+    <meta name="author" content="Nitta Samith" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Samith Nitta | AI & Software Engineer" />
     <meta
       property="og:description"
-      content="Building intelligent, production-grade software with AI, Machine Learning, and Full-Stack Engineering."
+      content="Building fast, fault-tolerant backend systems connected to machine learning and RAG pipelines."
     />
-    <meta property="og:url" content="https://github.com/nittasamith1" />
+    <meta property="og:url" content="https://samith-portfolio-ten.vercel.app/" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Samith Nitta | AI & Software Engineer" />
-    <meta
-      property="twitter:description"
-      content="Building intelligent, production-grade software with AI, Machine Learning, and Full-Stack Engineering."
-    />
-
-    <!-- Google Fonts Preconnect -->
+    <!-- Google Fonts: Archivo Black, Inter, IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Early Theme Initialization to Prevent Theme Flash -->
+    <!-- Early Theme Initialization (Default: Swiss Paper Light) -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var theme = saved || 'dark';
-          if (theme === 'light') {
-            document.documentElement.classList.add('light-theme');
-            document.documentElement.classList.remove('dark-theme');
-          } else {
+          var saved = localStorage.getItem('portfolio-theme-v3');
+          var theme = saved || 'light';
+          if (theme === 'dark') {
             document.documentElement.classList.add('dark-theme');
             document.documentElement.classList.remove('light-theme');
+          } else {
+            document.documentElement.classList.add('light-theme');
+            document.documentElement.classList.remove('dark-theme');
           }
         } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <!-- Initial Fallback Loader (Removed as soon as React GlobalPreloader mounts) -->
-    <div id="initial-html-loader" style="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background-color:#070B13;transition:opacity 0.25s ease;">
+    <div
+      id="initial-html-loader"
+      style="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background-color:#FBFBF9;transition:opacity 0.2s ease;"
+    >
       <style>
-        html.light-theme #initial-html-loader { background-color: #CDE3F7 !important; }
-        .initial-spin-ring { width: 44px; height: 44px; border: 3px solid rgba(56,189,248,0.18); border-top-color: #38BDF8; border-radius: 50%; animation: initSpin 0.85s linear infinite; }
-        html.light-theme .initial-spin-ring { border-color: rgba(2,132,199,0.18); border-top-color: #0284C7; }
-        @keyframes initSpin { to { transform: rotate(360deg); } }
+        html.dark-theme #initial-html-loader { background-color: #0E0E0D !important; }
+        .swiss-init-bar { width: 48px; height: 3px; background: #D92B04; animation: swissPulseBar 0.7s ease-in-out infinite alternate; }
+        @keyframes swissPulseBar { from { transform: scaleX(0.4); opacity: 0.5; } to { transform: scaleX(1.2); opacity: 1; } }
       </style>
-      <div class="initial-spin-ring" aria-hidden="true"></div>
+      <div class="swiss-init-bar" aria-hidden="true"></div>
     </div>
     <script>
-      // Fallback: Guarantee removal if React bundle ever fails to load
       setTimeout(function () {
         var el = document.getElementById('initial-html-loader');
         if (el) {
           el.style.opacity = '0';
-          setTimeout(function () { el.remove(); }, 300);
+          setTimeout(function () { el.remove(); }, 250);
         }
-      }, 4000);
+      }, 2500);
     </script>
 
     <div id="root"></div>

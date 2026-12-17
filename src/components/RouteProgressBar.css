@@ -1,28 +1,16 @@
-/* ============================================================
-   ROUTE PROGRESS BAR
-   Lightweight, non-blocking top progress bar for route transitions
-   ============================================================ */
-
-.route-progress-bar-container {
+.swiss-scroll-bar-track {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  z-index: 99990;
+  height: 2.5px;
+  z-index: 60;
   pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  background: transparent;
 }
 
-.route-progress-bar-container.active {
-  opacity: 1;
-}
-
-.route-progress-bar-fill {
+.swiss-scroll-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--clr-primary) 0%, var(--clr-secondary) 100%);
-  box-shadow: 0 0 12px var(--clr-primary-glow);
-  transition: width 0.25s ease-out;
+  background-color: var(--swiss-red);
+  transition: width 0.08s linear;
 }

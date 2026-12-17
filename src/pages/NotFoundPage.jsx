@@ -1,20 +1,25 @@
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
-    <div className="section" style={{ textAlign: 'center', padding: '120px 24px' }}>
-      <span className="section-tag">404 Error</span>
-      <h1 className="section-title" style={{ fontSize: '72px', margin: '20px 0' }}>
-        Page <span className="gradient-text">Not Found</span>
+    <div className="swiss-container py-24 text-center space-y-6">
+      <div
+        className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--swiss-red)]"
+        style={{ fontFamily: 'var(--font-mono)' }}
+      >
+        ERROR // 404
+      </div>
+      <h1 className="swiss-hero-title text-[var(--swiss-ink)]">
+        PAGE <span className="text-[var(--swiss-red)]">NOT FOUND</span>
       </h1>
-      <p className="section-subtitle" style={{ marginBottom: '32px' }}>
-        The page you are looking for doesn't exist or has moved.
+      <p className="text-sm sm:text-base text-[var(--swiss-muted)] max-w-md mx-auto">
+        The route you requested does not exist or has moved.
       </p>
-      <Link to="/" className="btn-primary">
-        <Home size={18} />
-        <span>Return to Homepage</span>
-      </Link>
+      <div>
+        <Link to="/" className="swiss-btn-primary">
+          RETURN HOME &rarr;
+        </Link>
+      </div>
     </div>
   );
 }

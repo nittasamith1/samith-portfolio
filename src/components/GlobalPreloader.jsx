@@ -5,51 +5,40 @@ import './GlobalPreloader.css';
 export default function GlobalPreloader({
   isLoading = true,
   progress = 0,
-  statusMessage = 'Preparing your experience...',
   onFinish,
 }) {
   const [isMounted, setIsMounted] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
-  const [displayPercent, setDisplayPercent] = useState(0);
 
-  // Clean up any initial static HTML fallback loader once React preloader mounts
+  const clampedPercent = isLoading
+    ? Math.min(99, Math.max(0, Math.round(progress)))
+    : 100;
+
   useEffect(() => {
     const staticLoader = document.getElementById('initial-html-loader');
     if (staticLoader) {
       staticLoader.style.opacity = '0';
-      setTimeout(() => staticLoader.remove(), 200);
+      setTimeout(() => staticLoader.remove(), 180);
     }
   }, []);
 
-  // Smoothly update percentage display
-  useEffect(() => {
-    setDisplayPercent((prev) => {
-      const target = Math.min(100, Math.max(0, Math.round(progress)));
-      return target > prev ? target : prev;
-    });
-  }, [progress]);
-
-  // Handle loading completion lifecycle
   useEffect(() => {
     if (!isLoading) {
-      setDisplayPercent(100);
-
-      // Brief pause at 100% so the completion feels intentional and settled
+      let unmountTimer;
       const exitTimer = setTimeout(() => {
         setIsExiting(true);
-
-        // Remove from DOM after CSS transition completes
-        const unmountTimer = setTimeout(() => {
+        unmountTimer = setTimeout(() => {
           setIsMounted(false);
           if (typeof onFinish === 'function') {
             onFinish();
           }
-        }, 450);
+        }, 320);
+      }, 180);
 
-        return () => clearTimeout(unmountTimer);
-      }, 250);
-
-      return () => clearTimeout(exitTimer);
+      return () => {
+        clearTimeout(exitTimer);
+        if (unmountTimer) clearTimeout(unmountTimer);
+      };
     }
   }, [isLoading, onFinish]);
 
@@ -57,47 +46,33 @@ export default function GlobalPreloader({
 
   return (
     <div
-      className={`preloader-overlay ${isExiting ? 'preloader-exiting' : ''}`}
+      className={`swiss-preloader ${isExiting ? 'is-exiting' : ''}`}
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      <div className="preloader-content">
-        {/* Emblem with spinning gradient ring & pulsing ambient glow */}
-        <div className="preloader-emblem-wrap">
-          <div className="preloader-ambient-glow" aria-hidden="true" />
-          <div className="preloader-spinner-ring" aria-hidden="true" />
-          <div className="preloader-badge">
-            <span className="preloader-initials">{profile.initials || 'SN'}</span>
-          </div>
+      <div className="swiss-preloader-inner">
+        <div className="swiss-preloader-meta">
+          <span>{profile.firstName} {profile.lastName}</span>
+          <span>{clampedPercent}%</span>
         </div>
 
-        {/* Branded Identity */}
-        <h2 className="preloader-title">
-          {profile.name} <span className="gradient-text">Nitta</span>
-        </h2>
-        <p className="preloader-subtitle">{statusMessage}</p>
-
-        {/* Progress Track & Animated Fill */}
         <div
-          className="preloader-progress-track"
+          className="swiss-preloader-track"
           role="progressbar"
-          aria-valuenow={displayPercent}
+          aria-valuenow={clampedPercent}
           aria-valuemin={0}
           aria-valuemax={100}
         >
           <div
-            className="preloader-progress-fill"
-            style={{ width: `${displayPercent}%` }}
+            className="swiss-preloader-fill"
+            style={{ width: `${clampedPercent}%` }}
           />
         </div>
 
-        {/* Meta row with percentage and status */}
-        <div className="preloader-meta-row">
-          <span className="preloader-status-tag">
-            {displayPercent === 100 ? 'Ready' : 'Optimizing Assets'}
-          </span>
-          <span className="preloader-percent">{displayPercent}%</span>
+        <div className="swiss-preloader-sub">
+          <span>AI &amp; Backend Engineering</span>
+          <span>{clampedPercent === 100 ? 'Ready' : 'Loading'}</span>
         </div>
       </div>
     </div>

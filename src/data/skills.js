@@ -1,15 +1,15 @@
 export const primaryLanguageHighlight = {
   name: 'Python',
   role: 'Primary Language & Core Identity',
-  description: 'The foundation connecting AI/ML specialization with backend engineering, algorithmic problem-solving (DSA), data science, and intelligent automation.',
-  tags: ['AI / ML Modeling', 'FastAPI Backends', 'Data Structures & Algorithms', 'Generative AI & LLMs', 'Data Engineering']
+  description:
+    'The foundation connecting AI/ML engineering with distributed backend services, automated Pytest suites, data science, and retrieval pipelines.',
+  tags: ['AI / ML Modeling', 'FastAPI & Django DRF', 'PyTorch & XGBoost', 'LangGraph & RAG', 'Pytest Automation'],
 };
 
 export const supportingLanguages = [
-  { name: 'Java', focus: 'Object-Oriented Programming, enterprise patterns, concurrency, and backend systems' },
-  { name: 'C++', focus: 'Programming fundamentals, memory concepts, and algorithmic problem-solving' },
-  { name: 'JavaScript', focus: 'Modern web development, Single Page Applications, and frontend-backend integration' },
-  { name: 'SQL', focus: 'Relational querying, complex joins, aggregations, subqueries, and data manipulation' },
+  { name: 'Java', focus: 'Object-Oriented Design, multithreading concurrency engines, and 295+ LeetCode DSA solutions' },
+  { name: 'C++', focus: 'Data structures, algorithmic complexity optimization, and competitive problem-solving' },
+  { name: 'C', focus: 'Low-level programming fundamentals, pointers, memory layout, and operating systems concepts' },
 ];
 
 export const skillCategories = [
@@ -18,127 +18,110 @@ export const skillCategories = [
     categoryCode: 'A',
     title: 'Programming Languages',
     lucideIcon: 'Code2',
-    description: 'Python as primary language, supported by strong object-oriented and algorithmic languages.',
+    description: 'Core programming languages used across backend engineering, ML pipelines, and DSA.',
     skills: [
       'Python (Primary)',
       'Java',
       'C++',
-      'JavaScript',
-      'SQL'
+      'C'
     ]
   },
   {
     id: 'backend-eng',
     categoryCode: 'B',
-    title: 'Python Development & Backend Engineering',
+    title: 'Backend Systems & Model Serving',
     lucideIcon: 'Server',
-    description: 'Building robust, asynchronous server architectures and APIs designed to serve production AI models.',
+    description: 'Building fault-tolerant, asynchronous REST APIs and concurrency-safe backends designed for ML serving.',
     skills: [
       'FastAPI (Primary)',
-      'REST API Design',
-      'Request & Response Validation',
-      'JWT Authentication & Authorization',
-      'Middleware & CORS',
-      'Asynchronous Programming (AsyncIO)',
-      'Error Handling & Logging',
-      'Uvicorn ASGI Server',
-      'Docker Fundamentals',
-      'Node.js & Flask Familiarity'
+      'Django & Django REST Framework',
+      'RESTful APIs',
+      'Pydantic v2 Schema Validation',
+      'Asynchronous I/O (AsyncIO)',
+      'JWT & SimpleJWT Token Rotation',
+      'Fault Tolerance & Guardrails',
+      'Multi-Tier Architecture'
     ]
   },
   {
     id: 'ai-ml',
     categoryCode: 'C',
-    title: 'Artificial Intelligence & Machine Learning',
+    title: 'Machine Learning & Deep Learning',
     lucideIcon: 'Brain',
-    description: 'Developing, training, evaluating, and fine-tuning classical and deep neural architectures.',
+    description: 'Developing, benchmarking, and serving computer vision and tabular ML inference pipelines.',
     skills: [
-      'Supervised & Unsupervised Learning',
-      'Linear & Logistic Regression',
-      'Decision Trees & Random Forests',
-      'Support Vector Machines (SVM)',
-      'K-Nearest Neighbors & Naive Bayes',
-      'Gradient Boosting & XGBoost',
-      'Feature Engineering & Data Preprocessing',
-      'Hyperparameter Tuning & Cross-Validation',
-      'Artificial Neural Networks (ANN)',
-      'Convolutional Neural Networks (CNN)',
-      'Recurrent Neural Networks (RNN)',
-      'Scikit-learn, TensorFlow & PyTorch'
+      'PyTorch',
+      'Scikit-learn',
+      'XGBoost',
+      'Computer Vision',
+      'Random Forest & Isolation Forest',
+      'Logistic Regression & SVM',
+      'Decision Trees & SMOTE',
+      'Feature Engineering & Model Evaluation',
+      'NumPy & Pandas'
     ]
   },
   {
     id: 'gen-ai-llm',
     categoryCode: 'D',
-    title: 'Generative AI & Large Language Models',
+    title: 'Generative AI & Explainability',
     lucideIcon: 'Sparkles',
-    description: 'Architecting retrieval-augmented generation (RAG), embeddings pipelines, and autonomous AI agents.',
+    description: 'Architecting stateful LangGraph workflows, pgvector RAG pipelines, and visual/feature explainability.',
     skills: [
       'Large Language Models (LLMs)',
-      'Transformer Architectures',
-      'Prompt Engineering & Optimization',
-      'Embeddings & Vector Search',
+      'LangGraph (StateGraph)',
       'Retrieval-Augmented Generation (RAG)',
-      'Semantic Search & Document Ingestion',
-      'Autonomous AI Agents & Tool Calling',
-      'Context Management & Hallucination Reduction',
-      'LangChain & LangGraph',
-      'FAISS & Sentence Transformers',
-      'Hugging Face Ecosystem'
+      'PostgreSQL pgvector',
+      'Gemini API',
+      'SHAP (TreeExplainer)',
+      'Grad-CAM Visual Explainability'
     ]
   },
   {
-    id: 'data-analytics',
+    id: 'frontend-web',
     categoryCode: 'E',
-    title: 'Data Analysis & Data Science',
-    lucideIcon: 'LineChart',
-    description: 'Transforming unstructured data into insights through statistical analysis and visualization.',
+    title: 'Frontend Web Technologies',
+    lucideIcon: 'Code2',
+    description: 'Clean web interfaces connecting users to backend APIs and AI dashboards.',
     skills: [
-      'Exploratory Data Analysis (EDA)',
-      'Data Cleaning & Transformation',
-      'Missing-Value Imputation',
-      'Statistical Analysis & Probability',
-      'Hypothesis Testing & Correlation',
-      'Time-Series Analysis',
-      'Pandas & NumPy',
-      'Matplotlib & Seaborn'
-    ]
-  },
-  {
-    id: 'dsa',
-    categoryCode: 'F',
-    title: 'Data Structures & Algorithms (100+ Solved)',
-    lucideIcon: 'Binary',
-    description: 'Consistent algorithmic problem-solving with focus on optimal time and space complexity in Python.',
-    skills: [
-      'Arrays & Strings',
-      'Linked Lists',
-      'Stacks & Queues',
-      'Hash Tables & Maps',
-      'Binary Trees & BSTs',
-      'Heaps & Priority Queues',
-      'Graph Algorithms (BFS/DFS)',
-      'Dynamic Programming',
-      'Two Pointers & Sliding Window',
-      'Binary Search & Recursion',
-      'Time & Space Complexity Analysis'
+      'HTML',
+      'CSS',
+      'React',
+      'JavaScript'
     ]
   },
   {
     id: 'databases',
-    categoryCode: 'G',
-    title: 'Database Technologies',
+    categoryCode: 'F',
+    title: 'Storage, Indexing & Query Systems',
     lucideIcon: 'Database',
-    description: 'Relational and document-oriented database design, queries, and integration with backend APIs.',
+    description: 'Relational, concurrency-locked SQL and NoSQL databases integrated with production APIs.',
     skills: [
-      'MySQL (Relational)',
-      'MongoDB Atlas (NoSQL)',
-      'Relational Schema Concepts',
-      'SQL Joins & Aggregations',
-      'Subqueries & Indexing Fundamentals',
-      'Transactions & Database Normalization',
-      'Document Data Modeling',
-      'FastAPI Database Integration'
+      'PostgreSQL (SELECT FOR UPDATE & pgvector)',
+      'SQL',
+      'MySQL',
+      'MongoDB',
+      'Cloud Firestore',
+      'Redis',
+      'Database Indexing & Query Optimization',
+      'ACID Transactions & Concurrency Control'
+    ]
+  },
+  {
+    id: 'dsa',
+    categoryCode: 'G',
+    title: 'Data Structures & Algorithms (295+ Solved)',
+    lucideIcon: 'Binary',
+    description: '295 LeetCode solved (80-day best streak) plus 5-star HackerRank badges in Python, SQL, and Problem Solving.',
+    skills: [
+      'Arrays, Strings & Matrix',
+      'Hash Tables & Two Pointers',
+      'Sliding Window & Binary Search',
+      'Linked Lists, Stacks & Queues',
+      'Trees, Tries & Segment Trees',
+      'Heaps & Priority Queues',
+      'Graph Algorithms (BFS/DFS)',
+      'Dynamic Programming & Greedy'
     ]
   },
   {
@@ -146,33 +129,31 @@ export const skillCategories = [
     categoryCode: 'H',
     title: 'Core Computer Science Foundations',
     lucideIcon: 'Cpu',
-    description: 'Foundational academic and engineering principles vital for scalable software design.',
+    description: 'Academic and engineering foundations from B.Tech CSE (AIML) coursework.',
     skills: [
-      'Object-Oriented Programming (OOP)',
-      'SOLID Design Principles',
-      'Operating Systems & Concurrency',
+      'Data Structures & Algorithms',
+      'Complexity Analysis',
+      'Object-Oriented Design (OOD)',
+      'Operating Systems',
       'Database Management Systems (DBMS)',
-      'Computer Networks & Protocols',
-      'Software Engineering Lifecycle',
-      'API & System Design Fundamentals',
-      'Git & Version Control Workflows'
+      'Computer Networks',
+      'Natural Language Processing (NLP)'
     ]
   },
   {
-    id: 'cloud-mlops',
+    id: 'cloud-testing',
     categoryCode: 'I',
-    title: 'Cloud, Deployment & MLOps',
+    title: 'DevOps, Testing & ML Runtime',
     lucideIcon: 'Cloud',
-    description: 'Bridging model development and production with containerization and cloud infrastructure.',
+    description: 'Containerization, automated verification, and reliable backend/ML delivery.',
     skills: [
-      'Docker Containerization',
-      'Cloud Computing & AWS Fundamentals',
-      'Model Serving & API Deployment',
-      'CI/CD Pipeline Fundamentals',
-      'Application Logging & Monitoring',
-      'Experiment Tracking & Versioning',
-      'Vercel & Render Deployment',
-      'Scalable Backend Architecture'
+      'Docker',
+      'Pytest (Unit & Integration Suites)',
+      'Git & GitHub',
+      'Firebase',
+      'Postman',
+      'SQLAlchemy',
+      'Render & Vercel'
     ]
   }
 ];
