@@ -1,81 +1,99 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary Meta Tags -->
-    <title>SAMITH NITTA — AI &amp; Software Engineer</title>
-    <meta name="title" content="Samith Nitta | AI & Software Engineer" />
-    <meta
-      name="description"
-      content="Portfolio of Nitta Samith — AI & Backend Software Engineer specializing in Machine Learning, Distributed Backends, and Python APIs. B.Tech CSE (AIML) @ Aditya University."
-    />
-    <meta
-      name="keywords"
-      content="Nitta Samith, Samith Nitta, AI Engineer, Machine Learning Engineer, Backend Engineer, Python, FastAPI, Django REST Framework, PyTorch, XGBoost, LangGraph, PostgreSQL, Aditya University"
-    />
-    <meta name="author" content="Nitta Samith" />
-    <meta name="robots" content="index, follow" />
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Samith Nitta | AI & Software Engineer" />
-    <meta
-      property="og:description"
-      content="Building fast, fault-tolerant backend systems connected to machine learning and RAG pipelines."
-    />
-    <meta property="og:url" content="https://samith-portfolio-ten.vercel.app/" />
+  <!-- Primary Meta Tags -->
+  <title>SAMITH NITTA — AI &amp; Software Engineer</title>
+  <meta name="title" content="Samith Nitta | AI &amp; Software Engineer" />
+  <meta name="description"
+    content="Portfolio of Nitta Samith — AI &amp; Backend Software Engineer specializing in Machine Learning, Distributed Backends, and Python APIs. B.Tech CSE (AIML) @ Aditya University (9.04 CGPA)." />
+  <meta name="keywords"
+    content="Nitta Samith, Samith Nitta, AI Engineer, Machine Learning Engineer, Backend Software Engineer, Python, FastAPI, Django REST Framework, PyTorch, XGBoost, SHAP, LangGraph, PostgreSQL, pgvector, Aditya University" />
+  <meta name="author" content="Nitta Samith" />
+  <meta name="robots" content="index, follow" />
 
-    <!-- Google Fonts: Archivo Black, Inter, IBM Plex Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Samith Nitta | AI &amp; Software Engineer" />
+  <meta property="og:description"
+    content="Building reliable Python backends, practical machine learning models, and explainable AI applications." />
+  <meta property="og:url" content="https://samith-portfolio-ten.vercel.app/" />
+  <meta property="og:image" content="https://samith-portfolio-ten.vercel.app/favicon.svg" />
 
-    <!-- Early Theme Initialization (Default: Swiss Paper Light) -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('portfolio-theme-v3');
-          var theme = saved || 'light';
-          if (theme === 'dark') {
-            document.documentElement.classList.add('dark-theme');
-            document.documentElement.classList.remove('light-theme');
-          } else {
-            document.documentElement.classList.add('light-theme');
-            document.documentElement.classList.remove('dark-theme');
-          }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div
-      id="initial-html-loader"
-      style="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background-color:#FBFBF9;transition:opacity 0.2s ease;"
-    >
-      <style>
-        html.dark-theme #initial-html-loader { background-color: #0E0E0D !important; }
-        .swiss-init-bar { width: 48px; height: 3px; background: #D92B04; animation: swissPulseBar 0.7s ease-in-out infinite alternate; }
-        @keyframes swissPulseBar { from { transform: scaleX(0.4); opacity: 0.5; } to { transform: scaleX(1.2); opacity: 1; } }
-      </style>
-      <div class="swiss-init-bar" aria-hidden="true"></div>
-    </div>
-    <script>
-      setTimeout(function () {
-        var el = document.getElementById('initial-html-loader');
-        if (el) {
-          el.style.opacity = '0';
-          setTimeout(function () { el.remove(); }, 250);
+  <!-- Google Fonts: Archivo Black, Inter, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Early Theme Initialization (Default: Swiss Paper Light) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme-v3');
+        var theme = saved || 'light';
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark-theme');
+          document.documentElement.classList.remove('light-theme');
+        } else {
+          document.documentElement.classList.add('light-theme');
+          document.documentElement.classList.remove('dark-theme');
         }
-      }, 2500);
-    </script>
+      } catch (e) { }
+    })();
+  </script>
+</head>
 
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<body>
+  <div id="initial-html-loader"
+    style="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background-color:#FBFBF9;transition:opacity 0.2s ease;">
+    <style>
+      html.dark-theme #initial-html-loader {
+        background-color: #0E0E0D !important;
+      }
+
+      .swiss-init-bar {
+        width: 48px;
+        height: 3px;
+        background: #D92B04;
+        animation: swissPulseBar 0.7s ease-in-out infinite alternate;
+      }
+
+      @keyframes swissPulseBar {
+        from {
+          transform: scaleX(0.4);
+          opacity: 0.5;
+        }
+
+        to {
+          transform: scaleX(1.2);
+          opacity: 1;
+        }
+      }
+    </style>
+    <div class="swiss-init-bar" aria-hidden="true"></div>
+  </div>
+  <script>
+    setTimeout(function () {
+      var el = document.getElementById('initial-html-loader');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(function () { el.remove(); }, 250);
+      }
+    }, 2500);
+  </script>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
